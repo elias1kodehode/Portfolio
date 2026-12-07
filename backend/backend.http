@@ -15,3 +15,18 @@ Content-Type: application/json
 
 GET {{backend_HostAddress}}/projects
 Accept: application/json
+
+###
+
+PUT {{backend_HostAddress}}/projects/1
+Content-Type: application/json
+
+{
+    "name": "UltraMegaPang",
+    "description": "A survival game featuring dynamic lighting and physics",
+    "repositoryUrl": "https://github.com/elias1kodehode/JSGAME/",
+    "demoUrl": "https://elias1kodehode.github.io/JSGAME/"
+}
+
+###
+DELETE {{backend_HostAddress}}/projects/2

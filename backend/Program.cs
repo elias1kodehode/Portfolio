@@ -12,48 +12,25 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+//app.UseHttpsRedirection();
 
 app.MapGet("/hello", () =>
-{
-    return "Welcome to my portfolio!";
-}).WithName("hello");
+    {
+        return "Welcome to my portfolio!";
+    })
+    .WithName("hello");
 int nextId = 4;
 
 Project ump = new Project(1, "UltraMegaPang")
 {
     Description = "Survival game inspired by Pang",
     RepositoryUrl = "https://github.com/elias1kodehode/JSGAME/",
-    DemoUrl = "https://elias1kodehode.github.io/JSGAME/"
+    DemoUrl = "https://elias1kodehode.github.io/JSGAME/",
 };
 Project ms = new Project(2, "Megaslap");
 Project em5000 = new Project(3, "Emojimaster5000");
 
-List<Project> projects = new List<Project>
-{
-    ump,
-    ms,
-    em5000
-};
+List<Project> projects = new List<Project> { ump, ms, em5000 };
 
 //GET
 app.MapGet("/projects", () =>
@@ -68,19 +45,21 @@ app.MapGet("/projects/{id:int}", (int id) =>
 });
 
 //POST
-app.MapPost("/projects/", (CreateProjectDto dto) => {
-    if(!string.IsNullOrWhiteSpace(dto.Name))
+app.MapPost("/projects/", (CreateProjectDto dto) =>
+{
+    if (!string.IsNullOrWhiteSpace(dto.Name))
     {
         Project newProject = new Project(nextId, dto.Name)
         {
             Description = dto.Description,
             RepositoryUrl = dto.RepositoryUrl,
-            DemoUrl = dto.DemoUrl
+            DemoUrl = dto.DemoUrl,
         };
         projects.Add(newProject);
         nextId++;
         return Results.Created("/projects/" + newProject.Id, newProject);
-    } else
+    }
+    else
     {
         return Results.BadRequest();
     }
@@ -89,17 +68,31 @@ app.MapPost("/projects/", (CreateProjectDto dto) => {
 //PUT
 app.MapPut("/projects/{id:int}", (int id, UpdateProjectDto dto) =>
 {
-    if(id == dto.Id)
+    Project? project = projects.FirstOrDefault(p => p.Id == id);
+    if (project == null)
     {
-        
+        return Results.NotFound();
     }
+    else if (string.IsNullOrWhiteSpace(dto.Name))
+    {
+        return Results.BadRequest();
+    }
+    project.Name = dto.Name;
+    project.Description = dto.Description;
+    project.RepositoryUrl = dto.RepositoryUrl;
+    project.DemoUrl = dto.DemoUrl;
+    return Results.Ok(project);
 });
 
-
+app.MapDelete("/projects/{id:int}", (int id) =>
+{
+    Project? project = projects.FirstOrDefault(p => p.Id == id);
+    if (project == null)
+    {
+        return Results.NotFound();
+    }
+    projects.Remove(project);
+    return Results.NoContent();
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

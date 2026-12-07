@@ -1,0 +1,16 @@
+# .NET build files
+bin/
+obj/
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+
+# Local SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Local environment variables
+.env
+.env.local
