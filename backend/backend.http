@@ -4,8 +4,8 @@ POST http://localhost:5202/projects
 Content-Type: application/json
 
 {
-    "name": "Test Project3",
-    "description": "My first project created through a POST request"
+    "name": "MegaSlap",
+    "description": "Physicsbased breakout game inspired by QWOP"
 }
 ###
 
