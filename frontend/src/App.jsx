@@ -3,6 +3,7 @@ import ProjectCard from "./components/ProjectCard";
 import Loading from "./components/Loading";
 import ErrorMessage from "./components/ErrorMessage";
 import EmptyProjects from "./components/EmptyProjects";
+import CreateProjectForm from "./components/CreateProjectForm";
 
 function App() {
   const [projects, setProjects] = useState([]);
@@ -28,10 +29,12 @@ function App() {
       })
       .finally(() => setIsLoading(false));
   }, []);
-
+  function handleProjectCreated(newProject) {
+    setProjects([...projects, newProject]);
+  }
   console.log(projects);
   // return <Loading />;
-
+  return <CreateProjectForm />;
   return (
     <>
       <h1 className="animate-bounce text-6xl text-center m-4 text-shadow-md">
