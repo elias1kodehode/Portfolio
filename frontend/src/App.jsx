@@ -30,11 +30,13 @@ function App() {
       .finally(() => setIsLoading(false));
   }, []);
   function handleProjectCreated(newProject) {
-    setProjects([...projects, newProject]);
+    setProjects((previous) => {
+      return [...previous, newProject];
+    });
   }
   console.log(projects);
   // return <Loading />;
-  return <CreateProjectForm />;
+  // return <CreateProjectForm />;
   return (
     <>
       <h1 className="animate-bounce text-6xl text-center m-4 text-shadow-md">
@@ -53,6 +55,7 @@ function App() {
           ))
         )}
       </main>
+      <CreateProjectForm onProjectCreated={handleProjectCreated} />
     </>
   );
 }
