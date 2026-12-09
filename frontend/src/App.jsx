@@ -3,12 +3,13 @@ import ProjectCard from "./components/ProjectCard";
 import Loading from "./components/Loading";
 import ErrorMessage from "./components/ErrorMessage";
 import EmptyProjects from "./components/EmptyProjects";
-import CreateProjectForm from "./components/CreateProjectForm";
+import ProjectForm from "./components/ProjectForm";
 
 function App() {
   const [projects, setProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [editingProject, setEditingProject] = useState(null);
 
   useEffect(() => {
     fetch("http://localhost:5202/projects")
@@ -34,6 +35,10 @@ function App() {
       return [...previous, newProject];
     });
   }
+  function handleEditProject(project) {
+    setEditingProject(project);
+    console.log("EDIT PRESSED", editingProject);
+  }
   console.log(projects);
   // return <Loading />;
   // return <CreateProjectForm />;
@@ -51,11 +56,15 @@ function App() {
           <EmptyProjects />
         ) : (
           projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onEdit={handleEditProject}
+            />
           ))
         )}
       </main>
-      <CreateProjectForm onProjectCreated={handleProjectCreated} />
+      <ProjectForm onProjectCreated={handleProjectCreated} />
     </>
   );
 }

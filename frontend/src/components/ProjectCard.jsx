@@ -1,4 +1,4 @@
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onEdit }) {
   const { name, description, repositoryUrl, demoUrl } = project;
   return (
     <div className="border flex flex-col rounded-2xl p-2 shadow-2xl m-2">
@@ -16,6 +16,7 @@ export default function ProjectCard({ project }) {
           </a>
         )}
       </div>
+      <button onClick={() => onEdit(project)}>Edit</button>
     </div>
   );
 }
